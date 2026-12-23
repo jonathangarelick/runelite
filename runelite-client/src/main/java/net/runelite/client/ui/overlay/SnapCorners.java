@@ -104,6 +104,10 @@ class SnapCorners
 			s.curx = p.x;
 			s.cury = p.y;
 		}
+		else
+		{
+			s.reset();
+		}
 	}
 
 	void saveSnapcorner(SnapCorner s)
