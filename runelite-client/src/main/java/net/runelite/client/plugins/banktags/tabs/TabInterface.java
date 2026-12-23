@@ -1044,8 +1044,9 @@ public class TabInterface
 	{
 		chatboxPanelManager.openTextInput("Enter new tag name for tag \"" + oldTag + "\":")
 			.addCharValidator(FILTERED_CHARS)
-			.onDone((Consumer<String>) (newTag) -> clientThread.invoke(() ->
+			.onDone((Consumer<String>) (tagName) -> clientThread.invoke(() ->
 			{
+				final String newTag = Text.standardize(tagName);
 				if (!Strings.isNullOrEmpty(newTag) && !newTag.equalsIgnoreCase(oldTag))
 				{
 					if (tabManager.find(newTag) == null)
