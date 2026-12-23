@@ -1117,7 +1117,7 @@ public class ConfigManager
 				// This checks if it is set and is also unmarshallable to the correct type; so
 				// we will overwrite invalid config values with the default
 				Object current = getConfiguration(group.value(), item.keyName(), method.getGenericReturnType());
-				if (current != null)
+				if (current != null || (method.getReturnType() == String.class && getConfiguration(group.value(), item.keyName()) != null))
 				{
 					continue; // something else is already set
 				}
