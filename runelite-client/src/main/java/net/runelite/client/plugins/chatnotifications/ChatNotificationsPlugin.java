@@ -293,7 +293,7 @@ public class ChatNotificationsPlugin extends Plugin
 				// Strip color tags from the highlighted region so that it remains highlighted correctly
 				final String value = stripColor(matcher.group());
 
-				matcher.appendReplacement(stringBuffer, "<col" + ChatColorType.HIGHLIGHT + '>' + value + closeColor);
+				matcher.appendReplacement(stringBuffer, Matcher.quoteReplacement("<col" + ChatColorType.HIGHLIGHT + '>' + value + closeColor));
 
 				update = true;
 				matchesHighlight = true;
