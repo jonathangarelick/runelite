@@ -633,6 +633,7 @@ public class ClueScrollPlugin extends Plugin
 		}
 		else if (state == GameState.HOPPING)
 		{
+			npcsToMark.clear();
 			namedObjectCheckThisTick = true;
 		}
 	}
