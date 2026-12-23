@@ -43,7 +43,6 @@ public class RunnableExceptionLogger implements Runnable
 		catch (Throwable ex)
 		{
 			log.error("Uncaught exception in runnable {}", runnable, ex);
-			throw ex;
 		}
 	}
 
