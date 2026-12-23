@@ -175,6 +175,11 @@ class XpState
 		overall = new XpStateSingle(currentXp);
 	}
 
+	void offsetOverall(long currentXp)
+	{
+		overall.setStartXp(currentXp - overall.getTotalXpGained());
+	}
+
 	boolean isInitialized(Skill skill)
 	{
 		XpStateSingle xpStateSingle = xpSkills.get(skill);
