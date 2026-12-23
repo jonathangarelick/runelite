@@ -439,6 +439,7 @@ public class PartyPlugin extends Plugin
 		if (event.getPartyId() != null)
 		{
 			config.setPreviousPartyId(event.getPassphrase());
+			lastLogout = Instant.now(); // restart the idle timeout
 		}
 
 		SwingUtilities.invokeLater(panel::removeAllMembers);
