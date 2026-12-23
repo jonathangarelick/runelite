@@ -1405,11 +1405,9 @@ public class ConfigManager
 			try
 			{
 				ConfigPatchResult patchResult = configClient.patch(buildConfigPatch(profile.isInternal() ? profile.getName() : null, patch), profile.getId()).get();
-				if (patchResult == null)
-				{
-					profile.setRev(-1L);
-				}
-				else
+				// if the patch failed leave the rev alone, since invalidating it would cause the remote config,
+				// which is missing these changes, to replace the local config on next start
+				if (patchResult != null)
 				{
 					long oldRev = patchResult.getRev() - 1;
 					long newRev = patchResult.getRev();
@@ -1431,8 +1429,6 @@ public class ConfigManager
 			}
 			catch (ExecutionException | InterruptedException e)
 			{
-				profile.setRev(-1L);
-				lock.dirty();
 				log.error("error applying incremental patch", e);
 			}
 		}
