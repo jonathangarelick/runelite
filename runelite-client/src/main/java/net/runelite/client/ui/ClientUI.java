@@ -963,6 +963,11 @@ public class ClientUI
 			Point point = frame.getLocation();
 			point.x += insets.left;
 			point.y += insets.top;
+			if (mode == 'g' && sidebarSide == RuneLiteConfig.SidebarSide.LEFT)
+			{
+				// the open panel isn't restored, so save the position the window has without it
+				point.x += sidebar.get().getOpenPanelWidth();
+			}
 			lastNormalBounds = point.x + ":" + point.y + ":" + size.width + ":" + size.height + ":" + mode;
 		}
 	}
@@ -1235,7 +1240,7 @@ public class ClientUI
 			if ((OSType.getOSType() != OSType.Windows || (changed & Frame.MAXIMIZED_BOTH) == 0)
 				&& !frame.getPreferredSize().equals(oldBounds.getSize()))
 			{
-				frame.containedSetSize(frame.getPreferredSize(), oldBounds, sidebarSide == RuneLiteConfig.SidebarSide.LEFT);
+				frame.containedSetSize(frame.getPreferredSize(), oldBounds, !forceSizingClient && sidebarSide == RuneLiteConfig.SidebarSide.LEFT);
 				if (!doingLayout)
 				{
 					try
