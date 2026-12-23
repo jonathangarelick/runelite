@@ -404,6 +404,7 @@ class SkillCalculator extends JPanel
 
 				SwingUtilities.invokeLater(() ->
 				{
+					uiActionSlots.retainAll(membersActions);
 					if (membersActions.isEmpty())
 					{
 						add(EMPTY_PANEL);
