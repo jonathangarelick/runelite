@@ -28,6 +28,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
@@ -62,13 +63,14 @@ public class ExecutorServiceExceptionLogger implements ScheduledExecutorService
 	@Override
 	public <T> Future<T> submit(Runnable task, T result)
 	{
-		return service.submit(monitor(task), result);
+		return service.submit(monitor(Executors.callable(task, result)));
 	}
 
 	@Override
 	public Future<?> submit(Runnable task)
 	{
-		return service.submit(monitor(task));
+		// RunnableExceptionLogger doesn't rethrow, but the future has to fail if the task does
+		return service.submit(monitor(Executors.callable(task)));
 	}
 
 	@Override
