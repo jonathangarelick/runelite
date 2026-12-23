@@ -290,6 +290,9 @@ public class SlayerPluginTest
 		assertTrue(matches("Aquanite", Task.AQUANITES));
 		assertTrue(matches("Elder Aquanite", Task.AQUANITES));
 		assertTrue(matches("Frost dragon", Task.FROST_DRAGONS));
+		assertTrue(matches("Abyssal Sire", Task.ABYSSAL_SIRE));
+		assertTrue(matches("Cerberus", Task.CERBERUS));
+		assertTrue(matches("The Leviathan", Task.THE_LEVIATHAN));
 
 		assertFalse(matches("Rat", Task.PIRATES));
 		assertFalse(matches("Wolf", Task.WEREWOLVES));
