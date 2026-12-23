@@ -329,7 +329,7 @@ public class GrandExchangePlugin extends Plugin
 
 		updatePanel(slot, offer);
 
-		updateLimitTimer(offer);
+		updateLimitTimer(slot, offer);
 
 		updateTradeHistory(slot, offer);
 
@@ -714,8 +714,15 @@ public class GrandExchangePlugin extends Plugin
 		return lastDateTime;
 	}
 
-	private void updateLimitTimer(GrandExchangeOffer offer)
+	private void updateLimitTimer(int slot, GrandExchangeOffer offer)
 	{
+		SavedOffer savedOffer = getOffer(slot);
+		if (savedOffer != null && savedOffer.getItemId() == offer.getItemId() && savedOffer.getQuantitySold() == offer.getQuantitySold())
+		{
+			// no change, offers are also sent on login
+			return;
+		}
+
 		if (offer.getState() == GrandExchangeOfferState.BOUGHT ||
 			(offer.getQuantitySold() > 0 &&
 				offer.getState() == GrandExchangeOfferState.BUYING))
