@@ -541,11 +541,13 @@ public class WoodcuttingPlugin extends Plugin
 				case ObjectID.PRIF_YEWTREE_STUMP:
 				case ObjectID.PRIF_TEAK_STUMP:
 				case ObjectID.PRIF_MAHOGANY_STUMP:
+				case ObjectID.PRIF_MAPLETREE_STUMP:
 				case ObjectID.TREE_UPDATE_1_STUMP:
 				case ObjectID.TREE_UPDATE_2_STUMP:
 				case ObjectID.YEWTREE_UPDATE_STUMP:
 				case ObjectID.TEAKTREE_UPDATE_STUMP:
 				case ObjectID.MAHOGANYTREE_UPDATE_STUMP:
+				case ObjectID.MAPLETREE_UPDATE_STUMP:
 				case ObjectID.TREE_YEW_STUMP01:
 				case ObjectID.TREE_NORMAL_STUMP01:
 				case ObjectID.TREE_OAK_STUMP01:
