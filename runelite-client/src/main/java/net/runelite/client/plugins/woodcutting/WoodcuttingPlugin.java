@@ -369,6 +369,8 @@ public class WoodcuttingPlugin extends Plugin
 			case ObjectID.GATHERING_EVENT_SAPLING_WITHERING_2X2:
 			case ObjectID.GATHERING_EVENT_SAPLING_3X3:
 			case ObjectID.GATHERING_EVENT_SAPLING_WITHERING_3X3:
+			case ObjectID.GATHERING_EVENT_SAPLING_4X4:
+			case ObjectID.GATHERING_EVENT_SAPLING_WITHERING_4X4:
 				notifier.notify(config.forestryStrugglingSaplingNotification(), "A Struggling Sapling Forestry event spawned!");
 				break;
 			case ObjectID.GATHERING_EVENT_SAPLING_INGREDIENT_1:
