@@ -43,6 +43,7 @@ import net.runelite.api.Player;
 import net.runelite.api.Prayer;
 import net.runelite.api.Skill;
 import net.runelite.api.coords.WorldPoint;
+import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.api.events.StatChanged;
@@ -188,6 +189,16 @@ public class PartyDataService
 	private void onGameTick(final GameTick event)
 	{
 		checkStateChanged(false);
+	}
+
+	@Subscribe
+	private void onGameStateChanged(final GameStateChanged event)
+	{
+		if (event.getGameState() == GameState.LOGIN_SCREEN)
+		{
+			// there are no game ticks after logging out
+			checkStateChanged(false);
+		}
 	}
 
 	@Subscribe
@@ -345,7 +356,7 @@ public class PartyDataService
 			update.setQuiver(serializeQuiver());
 		}
 
-		if (canDelay && client.getTickCount() % messageFreq(partyService.getMembers().size()) != 0)
+		if (canDelay && client.getGameState() != GameState.LOGIN_SCREEN && client.getTickCount() % messageFreq(partyService.getMembers().size()) != 0)
 		{
 			return;
 		}
