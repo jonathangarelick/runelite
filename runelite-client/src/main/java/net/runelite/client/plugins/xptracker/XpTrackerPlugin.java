@@ -500,11 +500,16 @@ public class XpTrackerPlugin extends Plugin
 			}
 
 			// Initialize the overall xp
+			long overallXp = client.getOverallExperience();
 			if (!xpState.isOverallInitialized())
 			{
-				long overallXp = client.getOverallExperience();
 				log.debug("Initializing XP tracker with {} overall exp", overallXp);
 				xpState.initializeOverall(overallXp);
+			}
+			else
+			{
+				// Offset start xp for offline gains
+				xpState.offsetOverall(overallXp);
 			}
 		}
 
