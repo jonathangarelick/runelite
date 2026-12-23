@@ -347,7 +347,7 @@ public class FarmingTracker
 		int tickrate = state.getTickRate();
 
 		// Farming ticks on leagues worlds are 1 minute instead of 5
-		if (isLeaguesWorld())
+		if (isLeaguesProfile(profile))
 		{
 			tickrate = tickrate / 5;
 		}
@@ -537,7 +537,7 @@ public class FarmingTracker
 					int tickRate = prediction.getProduce().getTickrate();
 
 					// Farming ticks on leagues worlds are 1 minute instead of 5
-					if (isLeaguesWorld())
+					if (isLeaguesProfile(profile.getKey()))
 					{
 						tickRate = tickRate / 5;
 					}
@@ -564,6 +564,12 @@ public class FarmingTracker
 	{
 		final EnumSet<WorldType> worldTypes = client.getWorldType();
 		return (worldTypes.contains(WorldType.SEASONAL) && !worldTypes.contains(WorldType.DEADMAN));
+	}
+
+	private boolean isLeaguesProfile(String profile)
+	{
+		return isLeaguesWorld()
+			&& configManager.getConfiguration(ConfigManager.RSPROFILE_GROUP, profile, ConfigManager.RSPROFILE_TYPE, RuneScapeProfileType.class) == RuneScapeProfileType.getCurrent(client);
 	}
 
 	@VisibleForTesting
