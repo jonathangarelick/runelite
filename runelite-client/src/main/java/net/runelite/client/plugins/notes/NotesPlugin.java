@@ -29,6 +29,7 @@ import java.awt.image.BufferedImage;
 import javax.inject.Inject;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.events.ClientShutdown;
 import net.runelite.client.events.ProfileChanged;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
@@ -88,5 +89,16 @@ public class NotesPlugin extends Plugin
 		// update notes
 		String data = config.notesData();
 		panel.setNotes(data);
+	}
+
+	@Subscribe
+	public void onClientShutdown(ClientShutdown event)
+	{
+		// the notes are otherwise only saved when the editor loses focus
+		String data = panel.getNotes();
+		if (!data.equals(config.notesData()))
+		{
+			config.notesData(data);
+		}
 	}
 }
