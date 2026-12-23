@@ -470,7 +470,7 @@ public class Notifier
 
 		try
 		{
-			if (notification.getSoundName() != null)
+			if (notification.getSoundName() != null && new File(NOTIFICATIONS_DIR, notification.getSoundName()).exists())
 			{
 				audioPlayer.play(new File(NOTIFICATIONS_DIR, notification.getSoundName()), gainDB);
 			}
@@ -486,6 +486,7 @@ public class Notifier
 		catch (Exception e)
 		{
 			log.warn("Unable to play notification sound", e);
+			Toolkit.getDefaultToolkit().beep();
 		}
 	}
 }
