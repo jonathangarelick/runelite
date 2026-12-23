@@ -158,5 +158,6 @@ class NotesPanel extends PluginPanel
 	void setNotes(String data)
 	{
 		notesEditor.setText(data);
+		undoRedo.discardAllEdits();
 	}
 }
