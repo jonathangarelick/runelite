@@ -234,7 +234,7 @@ class ConfigPanel extends PluginPanel
 		{
 			pluginToggle.setConflicts(pluginConfig.getConflicts());
 			pluginToggle.setSelected(pluginManager.isPluginActive(pluginConfig.getPlugin()));
-			pluginToggle.addItemListener(i ->
+			pluginToggle.addActionListener(i ->
 			{
 				if (pluginToggle.isSelected())
 				{
