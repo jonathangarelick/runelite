@@ -505,7 +505,7 @@ public class NpcAggroAreaPlugin extends Plugin
 				safeCenters[0] = null;
 				safeCenters[1] = null;
 				lastPlayerLocation = null;
-				endTime = null;
+				removeTimer();
 				break;
 		}
 	}
