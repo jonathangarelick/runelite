@@ -1597,6 +1597,7 @@ public class ConfigManager
 	@Subscribe
 	private void onRuneScapeProfileChanged(RuneScapeProfileChanged ev)
 	{
+		Runnable switchTask = null;
 		try (ProfileManager.Lock lock = profileManager.lock())
 		{
 			for (final ConfigProfile profile : lock.getProfiles())
@@ -1610,10 +1611,16 @@ public class ConfigManager
 					lock.dirty();
 
 					log.debug("Switching to default profile {} for rsprofile {}", profile.getName(), rsProfileKey);
-					executor.submit(() -> switchProfile(profile));
+					switchTask = () -> switchProfile(profile);
 					break;
 				}
 			}
+		}
+
+		// switchProfile locks the profiles too, so this has to be after the lock is released
+		if (switchTask != null)
+		{
+			executor.submit(switchTask);
 		}
 	}
 
