@@ -651,6 +651,7 @@ public class GpuPlugin extends Plugin implements DrawCallbacks
 		{
 			textureManager.freeTextureArray(textureArrayId);
 			textureArrayId = -1;
+			lastAnisotropicFilteringLevel = -1;
 		}
 
 		glDeleteProgram(glProgram);
