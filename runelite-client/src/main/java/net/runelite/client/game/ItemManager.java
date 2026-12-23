@@ -357,7 +357,9 @@ public class ItemManager
 
 	public long getWikiPrice(ItemPrice itemPrice)
 	{
-		return client.getWorldType().contains(WorldType.HARDCORE_MAIN) ? itemPrice.getWikiPriceHcm() : itemPrice.getWikiPrice();
+		final long wikiPrice = client.getWorldType().contains(WorldType.HARDCORE_MAIN) ? itemPrice.getWikiPriceHcm() : itemPrice.getWikiPrice();
+		// the wiki price is 0 if the item hasn't been traded recently
+		return wikiPrice > 0 ? wikiPrice : itemPrice.getPrice();
 	}
 
 	/**

@@ -86,5 +86,8 @@ public class ItemManagerTest
 		itemPrice.setPrice(47_975);
 		itemPrice.setWikiPrice(50_754);
 		assertEquals(itemPrice.getWikiPrice(), itemManager.getWikiPrice(itemPrice));
+
+		itemPrice.setWikiPrice(0); // not traded recently
+		assertEquals(itemPrice.getPrice(), itemManager.getWikiPrice(itemPrice));
 	}
 }
