@@ -179,7 +179,8 @@ public class PartyService
 		{
 			log.debug("Reconnecting to server");
 
-			members.clear();
+			// the server only sends joins for the members who are still in the party
+			new ArrayList<>(members).forEach(member -> eventBus.post(new UserPart(member.getMemberId())));
 
 			wsClient.connect(partyId, memberId);
 		}
