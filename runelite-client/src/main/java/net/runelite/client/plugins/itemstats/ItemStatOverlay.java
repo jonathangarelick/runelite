@@ -102,7 +102,7 @@ public class ItemStatOverlay extends Overlay
 
 		if (group == InterfaceID.WORNITEMS ||
 			// For bank worn equipment, check widget parent to differentiate from normal bank items
-			(group == InterfaceID.BANKMAIN && widget.getParentId() == InterfaceID.Bankside.WORNOPS))
+			(group == InterfaceID.BANKMAIN && widget.getParentId() == InterfaceID.Bankmain.WORNITEMS_CONTAINER))
 		{
 			final Widget widgetItem = widget.getChild(1);
 			if (widgetItem != null)
