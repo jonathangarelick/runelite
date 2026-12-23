@@ -119,7 +119,7 @@ class SkillCalculator extends JPanel
 		searchBar.addKeyListener(new KeyAdapter()
 		{
 			@Override
-			public void keyTyped(KeyEvent e)
+			public void keyReleased(KeyEvent e)
 			{
 				onSearch();
 			}
