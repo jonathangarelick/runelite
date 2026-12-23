@@ -484,6 +484,13 @@ public class XpTrackerPlugin extends Plugin
 					// Offset start xp for offline gains
 					long diff = currentXp - skillState.getCurrentXp();
 					skillState.setStartXp(skillState.getStartXp() + diff);
+					// The level or goal may have been reached while offline
+					skillState.updateGoals(currentXp, client.getVarpValue(startGoalVarpForSkill(skill)), client.getVarpValue(endGoalVarpForSkill(skill)));
+					if (skillState.getTotalXpGained() > 0
+						&& !(xpTrackerConfig.hideMaxed() && Experience.getLevelForXp(currentXp) >= Experience.MAX_REAL_LEVEL))
+					{
+						xpPanel.updateSkillExperience(true, xpPauseState.isPaused(skill), skill, xpState.getSkillSnapshot(skill));
+					}
 				}
 			}
 
