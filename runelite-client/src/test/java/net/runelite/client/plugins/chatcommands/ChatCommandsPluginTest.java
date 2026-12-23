@@ -1047,7 +1047,7 @@ public class ChatCommandsPluginTest
 		when(itemManager.getItemComposition(ItemID.CHOMPYBIRD_PET)).thenReturn(chompy);
 
 		ChatMessage chatMessage = new ChatMessage();
-		chatMessage.setMessage("New item added to your collection log: Chompy chick");
+		chatMessage.setMessage("New item added to your collection log: <col=ef1020>Chompy chick</col>");
 		chatMessage.setType(GAMEMESSAGE);
 		when(configManager.getRSProfileConfiguration("chatcommands", "pets2",
 			String.class)).thenReturn(gson.toJson(new int[]{ItemID.HYDRAPET}));
