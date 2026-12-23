@@ -629,6 +629,7 @@ public class ClueScrollPlugin extends Plugin
 		if (state == GameState.LOGIN_SCREEN)
 		{
 			resetClue(true);
+			inventoryItems = null;
 		}
 		else if (state == GameState.HOPPING)
 		{
