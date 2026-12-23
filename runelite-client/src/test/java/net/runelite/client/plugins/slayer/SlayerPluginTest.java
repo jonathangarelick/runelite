@@ -293,6 +293,10 @@ public class SlayerPluginTest
 		assertTrue(matches("Abyssal Sire", Task.ABYSSAL_SIRE));
 		assertTrue(matches("Cerberus", Task.CERBERUS));
 		assertTrue(matches("The Leviathan", Task.THE_LEVIATHAN));
+		assertTrue(matches("Dharok the Wretched", Task.BARROWS_BROTHERS));
+		assertTrue(matches("Dagannoth Rex", Task.DAGANNOTH_KINGS));
+		assertTrue(matches("Infernal pyrelord", Task.PYREFIENDS));
+		assertTrue(matches("TzHaar-Ket", Task.TZHAAR));
 
 		assertFalse(matches("Rat", Task.PIRATES));
 		assertFalse(matches("Wolf", Task.WEREWOLVES));
