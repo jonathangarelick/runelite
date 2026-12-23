@@ -1061,7 +1061,7 @@ public class TabInterface
 						tabManager.add(tagTab);
 						tabManager.save();
 
-						if (activeTag.equals(oldTag))
+						if (oldTag.equals(activeTag))
 						{
 							activeTag = newTag;
 						}
