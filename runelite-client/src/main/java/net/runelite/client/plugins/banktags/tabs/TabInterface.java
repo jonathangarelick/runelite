@@ -775,6 +775,7 @@ public class TabInterface
 			else
 			{
 				boolean hidden = tagManager.isHidden(activeTag);
+				final int pos = event.getActionParam0();
 				client.createMenuEntry(-1)
 					.setParam0(event.getActionParam0())
 					.setParam1(event.getActionParam1())
@@ -788,7 +789,8 @@ public class TabInterface
 						final int itemId = e.getItemId();
 						if (activeLayout != null)
 						{
-							activeLayout.removeItem(itemId);
+							// the bank item can be a placeholder or a variation of the item in the layout
+							activeLayout.removeItem(activeLayout.getItemAtPos(pos));
 							layoutManager.saveLayout(activeLayout);
 						}
 						tagManager.removeTag(itemId, activeTag);
