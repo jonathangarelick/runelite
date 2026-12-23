@@ -170,7 +170,7 @@ class Updater
 			return;
 		}
 
-		Integer updateAttemptNum = configManager.getConfiguration("runelite", "updateNum", Integer.class);
+		Integer updateAttemptNum = configManager.getConfiguration("runelite", "updateAttemptNum", Integer.class);
 		if (updateAttemptNum == null)
 		{
 			updateAttemptNum = 0;
