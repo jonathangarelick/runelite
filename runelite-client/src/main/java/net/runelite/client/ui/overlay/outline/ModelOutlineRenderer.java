@@ -857,7 +857,7 @@ public class ModelOutlineRenderer
 					int pixelPos = y * imageWidth + x;
 					int dst = imageData[pixelPos];
 					imageData[pixelPos]
-						= (colorARGB & 0xFF00FF00) + (((dst & 0xFF00FF00) * inverseAlpha) >>> 8) & 0xFF00FF00
+						= (colorARGB & 0xFF00FF00) + ((dst >>> 8 & 0x00FF00FF) * inverseAlpha) & 0xFF00FF00
 						| (colorARGB & 0x00FF00FF) + (((dst & 0x00FF00FF) * inverseAlpha) >>> 8) & 0x00FF00FF;
 
 					if (x - 1 >= clipX1)
