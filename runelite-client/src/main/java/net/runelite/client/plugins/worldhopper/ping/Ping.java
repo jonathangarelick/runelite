@@ -286,7 +286,7 @@ public class Ping
 		{
 			socket.setSoTimeout(TIMEOUT);
 			long start = System.nanoTime();
-			socket.connect(new InetSocketAddress(inetAddress, PORT));
+			socket.connect(new InetSocketAddress(inetAddress, PORT), TIMEOUT);
 			long end = System.nanoTime();
 			return (int) ((end - start) / 1000000L);
 		}
