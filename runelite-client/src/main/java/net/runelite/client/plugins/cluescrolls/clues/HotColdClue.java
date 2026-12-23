@@ -278,7 +278,7 @@ public class HotColdClue extends ClueScroll implements LocationClueScroll, Locat
 
 				if (localLocation == null)
 				{
-					return;
+					continue;
 				}
 
 				OverlayUtil.renderTileOverlay(plugin.getClient(), graphics, localLocation, plugin.getSpadeImage(), Color.ORANGE);
