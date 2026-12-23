@@ -1361,6 +1361,9 @@ public class ConfigManager
 			profile = updateProfile(lock, profile);
 			rsProfile = updateProfile(lock, rsProfile);
 
+			// renaming a profile moves its config file
+			configProfile.setConfigPath(ProfileManager.profileConfigFile(profile));
+
 			saveConfiguration(lock, profile, configProfile);
 			saveConfiguration(lock, rsProfile, rsProfileConfigProfile);
 		}
