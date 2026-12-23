@@ -607,7 +607,8 @@ public class SlayerPlugin extends Plugin
 				.map(SlayerPlugin::targetNamePattern)
 				.forEach(targetNames::add);
 
-			targetNames.add(targetNamePattern(taskName.replaceAll("s$", "")));
+			// boss tasks may start with "The", which isn't in the npc name, and may have names ending in s
+			targetNames.add(targetNamePattern(taskName.replaceFirst("^The ", "").replaceFirst("s$", "s?")));
 		}
 	}
 
