@@ -255,7 +255,6 @@ public class ChatCommandsPlugin extends Plugin
 	@Override
 	public void shutDown()
 	{
-		pets = null;
 		lastBossKill = null;
 		lastBossTime = -1;
 
