@@ -268,7 +268,7 @@ public class ChatHistoryPlugin extends Plugin implements KeyListener
 					.setType(MenuAction.RUNELITE)
 					.onClick(e ->
 					{
-						final StringSelection stringSelection = new StringSelection(Text.removeTags(currentMessage));
+						final StringSelection stringSelection = new StringSelection(Text.unescapeJagex(currentMessage));
 						Toolkit.getDefaultToolkit().getSystemClipboard().setContents(stringSelection, null);
 					});
 		}
