@@ -108,7 +108,7 @@ enum FarmingPatchLocation
 	SPIRIT_TREE("Spirit Tree",
 		new WorldPoint(3056, 3259, 0),
 		new WorldPoint(1690, 3540, 0),
-		new WorldPoint(3614, 3856, 0),
+		new WorldPoint(2614, 3856, 0),
 		new WorldPoint(2799, 3205, 0),
 		new WorldPoint(1254, 3753, 0)
 	),
