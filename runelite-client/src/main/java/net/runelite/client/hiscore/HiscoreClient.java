@@ -94,6 +94,10 @@ public class HiscoreClient
 				{
 					future.complete(processResponse(username, response));
 				}
+				catch (Exception ex)
+				{
+					future.completeExceptionally(ex);
+				}
 			}
 		});
 
