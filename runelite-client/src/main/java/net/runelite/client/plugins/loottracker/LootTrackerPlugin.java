@@ -1867,6 +1867,7 @@ public class LootTrackerPlugin extends Plugin
 			return;
 		}
 
+		submitLoot(); // otherwise the queued loot is saved again later
 		configManager.unsetConfiguration(LootTrackerConfig.GROUP, profile, "drops_" + type + "_" + name);
 	}
 
@@ -1879,6 +1880,7 @@ public class LootTrackerPlugin extends Plugin
 			return;
 		}
 
+		submitLoot(); // otherwise the queued loot is saved again later
 		for (String key : configManager.getRSProfileConfigurationKeys(LootTrackerConfig.GROUP, profile, "drops_"))
 		{
 			configManager.unsetConfiguration(LootTrackerConfig.GROUP, profile, key);
