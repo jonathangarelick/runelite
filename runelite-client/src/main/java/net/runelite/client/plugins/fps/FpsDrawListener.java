@@ -126,7 +126,7 @@ public class FpsDrawListener implements Runnable
 		// decides to run cycles.
 		// This will also keep us safe from time spent in plugins conditionally
 		// as some plugins and overlays are only appropriate in some game areas
-		if (averageDelay > targetDelay)
+		if (averageDelay > targetDelay && sleepDelay > 0)
 		{
 			sleepDelay--;
 		}
