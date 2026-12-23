@@ -221,6 +221,7 @@ public class GrandExchangeOfferSlot extends JPanel
 		else
 		{
 			cardLayout.show(container, FACE_CARD);
+			showingFace = true;
 
 			itemName.setText(offerItem.getMembersName());
 			itemIcon.setIcon(new ImageIcon(itemImage));
