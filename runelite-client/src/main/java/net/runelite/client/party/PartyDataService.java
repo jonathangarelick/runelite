@@ -287,10 +287,10 @@ public class PartyDataService
 			hasChange = true;
 			update.setCharacterName(characterName);
 		}
-		if (isSubscribed(PartyDataType.COORD) && lastLocation != null && (forceSend || !lastLocation.equals(location)))
+		if (isSubscribed(PartyDataType.COORD) && location != null && (forceSend || !location.equals(lastLocation)))
 		{
 			hasChange |= updateTicks > 16;
-			update.setCoord(serializeCoord(lastLocation));
+			update.setCoord(serializeCoord(location));
 		}
 		if (isSubscribed(PartyDataType.ENERGY) && (forceSend || runEnergy != lastRunEnergy))
 		{
