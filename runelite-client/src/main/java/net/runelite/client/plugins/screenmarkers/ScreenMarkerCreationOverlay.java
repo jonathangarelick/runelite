@@ -44,7 +44,6 @@ class ScreenMarkerCreationOverlay extends Overlay
 		setPosition(OverlayPosition.DYNAMIC);
 		setLayer(OverlayLayer.ABOVE_WIDGETS);
 		setPriority(PRIORITY_HIGH);
-		setMovable(true);
 	}
 
 	@Override
