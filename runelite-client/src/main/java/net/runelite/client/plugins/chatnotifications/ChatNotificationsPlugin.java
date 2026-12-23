@@ -260,7 +260,8 @@ public class ChatNotificationsPlugin extends Plugin
 					|| chatMessage.getType() == ChatMessageType.MODCHAT
 					|| chatMessage.getType() == ChatMessageType.MODPRIVATECHAT
 					|| chatMessage.getType() == ChatMessageType.CLAN_CHAT
-					|| chatMessage.getType() == ChatMessageType.CLAN_GUEST_CHAT)
+					|| chatMessage.getType() == ChatMessageType.CLAN_GUEST_CHAT
+					|| chatMessage.getType() == ChatMessageType.CLAN_GIM_CHAT)
 				{
 					sendNotification(config.notifyOnOwnName(), chatMessage);
 				}
